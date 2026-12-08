@@ -29,21 +29,17 @@ export MOSH_ESCAPE_KEY='~'
 
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=7'
 
-export FZF_DEFAULT_COMMAND='ag -g ""'
+export FZF_DEFAULT_COMMAND='rg --hidden --files'
 
 # Makes sure '/' is not considered part of words for backward-kill-word.
 export WORDCHARS="${WORDCHARS/\/}"
 
-path+=(
-	"$HOME/.local/bin"
-	"$HOME/.cabal/bin"
-	"$HOME/.go/bin"
-	"$HOME/.gem/ruby/2.6.0/bin"
-	"$HOME/.gem/ruby/2.7.0/bin"
+typeset -U PATH path
+
+path=(
+  "$HOME/.local/bin"
 	"$HOME/.ghcup/bin"
+  $path
 )
 
 export PATH
-
-# Make sure ~/.local/bin precedes everything else in PATH.
-export PATH="$HOME/.local/bin:$PATH"
