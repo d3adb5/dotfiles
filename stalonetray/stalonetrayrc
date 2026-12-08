@@ -2,7 +2,7 @@ icon_size    16
 slot_gap     4
 geometry     1x1-205+1
 max_geometry 0x0
-monitor      1
+monitor      0
 
 background  "#1d1f21"
 transparent false
