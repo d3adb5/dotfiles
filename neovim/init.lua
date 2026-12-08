@@ -106,6 +106,16 @@ require("lazy").setup({
   },
   -- }}}
   -- {{{ ai, I guess
+  { "ggml-org/llama.vim",
+    init = function ()
+      vim.g.llama_config = {
+        endpoint_fim = "https://llm.d3adb5.ca/infill",
+        model_fim    = "qwen2.5-coder-1.5b",
+        show_info    = 0,
+      }
+    end
+  },
+
   {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
@@ -142,19 +152,6 @@ require("lazy").setup({
         end
       })
     end
-  },
-
-  { "CopilotC-Nvim/CopilotChat.nvim",
-    dependencies = {
-      { "github/copilot.vim",
-        config = function ()
-          vim.g.copilot_filetypes = { markdown = true, yaml = true, gitcommit = true }
-        end
-      },
-      { "nvim-lua/plenary.nvim", branch = "master" },
-    },
-    build = "make tiktoken",
-    opts = {},
   },
 
   { "hrsh7th/nvim-cmp",
