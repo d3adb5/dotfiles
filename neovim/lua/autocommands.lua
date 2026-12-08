@@ -32,12 +32,12 @@ autocmd({ "FileType" }, {
 })
 
 autocmd({ "CursorMoved", "CursorMovedI", "InsertEnter" }, {
-  desc = "Suspend paragraph autoformatting while inside Markdown code blocks.",
+  desc = "Suspend paragraph autoformatting while inside Markdown code blocks or escapes.",
   callback = function ()
     if vim.bo.filetype ~= "markdown" then return end
 
     local line = vim.api.nvim_win_get_cursor(0)[1]
-    if markdown_lines_in_code_block(line, line) then
+    if markdown_lines_protected(line, line) then
       if vim.bo.formatoptions:find("a") then
         vim.opt_local.formatoptions:remove("a")
         vim.b.autoformat_suspended = true
