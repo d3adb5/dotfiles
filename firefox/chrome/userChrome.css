@@ -1,2 +1,74 @@
 @import url("browser/hide-tabs-toolbar-v2.css");
 @import url("browser/autohide-sidebar.css");
+
+#nav-bar, #navigator-toolbox {
+  border-bottom: 2px solid #656565 !important;
+}
+
+/* FORCE MENUS TO BE SOLID, FLUSH, AND SQUARE WITHOUT A COMPOSITOR */
+menupopup, 
+.menupopup-arrowscrollbox {
+  /* 1. Eliminate the invisible padding area used for native shadows */
+  padding: 0 !important;
+  margin: 0 !important;
+  
+  /* 2. Force square corners so black background artifacting cannot bleed through */
+  border-radius: 0px !important;
+  
+  /* 3. Strip out the native shadow rendering hooks */
+  -moz-window-shadow: none !important;
+  box-shadow: none !important;
+
+  /* 4. Kill default X11 frame styling drawing the black edge lines */
+  appearance: none !important;
+  background: transparent !important;
+}
+
+/* REDEFINE THE ACTUAL VISIBLE POPUP CONTAINER */
+.menupopup-arrowscrollbox {
+  /* Give it a crisp, flat border of your choice to replace the black edges */
+  border: 1px solid #656565 !important; 
+  
+  /* Hardcode your solid theme color so it doesn't try to inherit transparency */
+  background-color: #1d1f21 !important; 
+}
+
+/* FIX INNER SPACING COMPRESSION CAUSED BY STRIPPING PADDING */
+menuitem, menu {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+
+#carat, 
+panel,
+menupopup {
+  /* Sever any OS-level hardware outline or layout margin hooks */
+  outline: none !important;
+  border: none !important;
+}
+
+/* Ensure the absolute outer wrapper element enforces zero padding */
+.popup-internal-box,
+#menu_FilePopup {
+  padding-bottom: 0px !important;
+  margin-bottom: 0px !important;
+}
+
+#appMenu-popup,
+#appMenu-popup panelmultiview,
+#appMenu-popup .panel-arrowcontainer,
+#appMenu-popup .panel-arrowcontent {
+  /* Kill the hardware shadow box drawing the black line */
+  box-shadow: none !important;
+  -moz-window-shadow: none !important;
+
+  /* Collapse the invisible overflow area that bleeds black */
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0px !important;
+
+  /* Reset layout engine appearance fallbacks */
+  appearance: none !important;
+  border: none !important;
+}
