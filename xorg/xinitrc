@@ -16,10 +16,9 @@ unclutter --timeout 15 -b
 dunst -config "$HOME/.config/dunst/dunstrc" &
 sxhkd &
 picom -b
-fcitx5 -d
+fcitx5 -d -r
 
 udiskie &
-stalonetray &
 
 xset -dpms
 xset s off
